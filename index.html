@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Pace Roleplay • Coin & Wapen Shop</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#0b0d10;
+  --panel:#12161b;
+  --text:#eef2f7;
+  --accent:#8a2be2;
+  --accent-2:#ff69b4;
+  --accent-3:#1e90ff;
+  --radius:18px;
+  --shadow:0 10px 30px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--text);background:var(--bg);}
+.wrap{max-width:1100px;margin:0 auto;padding:28px;}
+header{display:flex;align-items:center;gap:16px;margin:10px 0 24px 0;}
+header img{width:56px;height:56px;border-radius:14px;object-fit:cover;}
+.brand h1{font-size:24px;margin:0;font-weight:800;}
+nav{display:flex;gap:16px;margin-bottom:20px;}
+nav button{padding:10px 14px;border:none;border-radius:12px;font-weight:700;cursor:pointer;transition:.2s;background:#111317;color:#eee;}
+nav button:hover{opacity:.8;}
+.grid{display:grid;gap:18px;grid-template-columns:1fr;}
+@media (min-width:900px){.grid{grid-template-columns:2fr 1fr;}}
+.card{background:var(--panel);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;}
+.packs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;}
+@media (min-width:720px){.packs{grid-template-columns:repeat(4,minmax(0,1fr));}}
+.pack{background:#0f1318;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px;cursor:pointer;transition:.2s;}
+.pack:hover{background:var(--accent-3);}
+.pack .coins{font-size:22px;font-weight:800;}
+.btn{background:var(--accent);color:#fff;border:none;border-radius:12px;padding:10px 12px;font-weight:800;cursor:pointer;transition:.15s;text-align:center;}
+.btn:hover{background:var(--accent-2);}
+.input{width:100%;padding:12px;border-radius:12px;border:none;background:#0d1116;color:var(--text);font-size:14px;}
+.row{display:flex;gap:10px;align-items:center;}
+.total{display:flex;justify-content:space-between;align-items:center;padding:12px;border-radius:12px;margin-top:10px;background:#0c1015;}
+footer{text-align:center;margin:30px 0;color:#777;font-size:12px;}
+.homePage {
+  text-align:center;
+  padding:50px 20px;
+}
+.homePage h1 {
+  font-size:48px;
+  margin-bottom:16px;
+}
+.homePage p {
+  font-size:20px;
+  margin-bottom:24px;
+  color:#aaa;
+}
+.homePage a {
+  display:inline-block;
+  padding:12px 24px;
+  background:var(--accent);
+  color:#fff;
+  border-radius:12px;
+  font-weight:700;
+  text-decoration:none;
+  transition:background .2s;
+}
+.homePage a:hover {
+  background:var(--accent-2);
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<img src="logo.png" alt="Pace Roleplay Logo" />
+<div class="brand"><h1>Pace Roleplay Shop</h1></div>
+</header>
+<nav>
+<button id="homeBtn">Home</button>
+<button id="autosBtn">Auto's</button>
+<button id="wapensBtn">Wapens</button>
+<button id="coinsBtn">Coins</button>
+</nav>
+<div class="grid">
+<section class="card" id="homeSection">
+<div class="homePage">
+  <h1>Pace Roleplay</h1>
+  <p>Wij zijn betrouwbaar en actief. Join onze Discord voor meer info!</p>
+  <a href="https://discord.gg/GqkV4CWAY8" target="_blank" rel="noopener noreferrer">Join Discord</a>
+</div>
+</section>
+<section class="card" id="autosSection" style="display:none;">
+<h2>Auto's</h2>
+<div class="packs" id="autosContainer">
+  <div class="pack" data-type="auto" data-name="Argento" data-price="12.50">
+    <span class="coins">Argento</span>
+    <span>€12,50</span>
+    <button class="btn chooseBtn">Kies pakket</button>
+  </div>
+  <div class="pack" data-type="auto" data-name="6x6Urus" data-price="12.50">
+    <span class="coins">6x6Urus</span>
+    <span>€12,50</span>
+    <button class="btn chooseBtn">Kies pakket</button>
+  </div>
+</div>
+</section>
+<section class="card" id="wapensSection" style="display:none;">
+<h2>Wapens</h2>
+<div class="packs" id="wapensContainer">
+  <div class="pack" data-type="weapon" data-name="FULLYAK12" data-price="2.50">
+    <span class="coins">FULLYAK12</span>
+    <span>€2,50</span>
+    <button class="btn chooseBtn">Kies pakket</button>
+  </div>
+  <div class="pack" data-type="weapon" data-name="MiniAK" data-price="2.50">
+    <span class="coins">MiniAK</span>
+    <span>€2,50</span>
+    <button class="btn chooseBtn">Kies pakket</button>
+  </div>
+</div>
+</section>
+<section class="card" id="coinsSection" style="display:none;">
+<h2>Coins</h2>
+<div class="packs" id="coinsContainer">
+  <input id="coinsInput" class="input" type="number" min="1" max="5000" placeholder="Aantal Coins (1-5000)" />
+  <button id="chooseCoinsBtn" class="btn" style="margin-top:10px;">Kies Coins</button>
+</div>
+</section>
+<aside class="card">
+<h2>Afrekenen</h2>
+<div class="row">
+<input id="emailInput" class="input" type="email" placeholder="Vul je email in" required />
+</div>
+<div class="row total">
+<div>Gekozen pakket:</div>
+<div id="chosenProduct">Geen</div>
+</div>
+<div class="row total">
+<div>Totaal:</div>
+<div id="totalPrice">€0,00</div>
+</div>
+<div class="row total">
+<button id="payBtn" class="btn" disabled>Betaal met PayPal</button>
+</div>
+</aside>
+</div>
+<footer>
+© <span id="year"></span> Pace Roleplay. Alle rechten voorbehouden.
+</footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+<script>
+emailjs.init("0lGaT0eo_Uu4en6Cp");
+
+const PAYPAL_BUSINESS = "plusserneef@gmail.com";
+let selectedProduct = null;
+
+const chosenProductEl = document.getElementById("chosenProduct");
+const totalPriceEl = document.getElementById("totalPrice");
+const payBtn = document.getElementById("payBtn");
+const emailInput = document.getElementById("emailInput");
+const yearEl = document.getElementById("year");
+const homeBtn = document.getElementById("homeBtn");
+const autosBtn = document.getElementById("autosBtn");
+const wapensBtn = document.getElementById("wapensBtn");
+const coinsBtn = document.getElementById("coinsBtn");
+const homeSection = document.getElementById("homeSection");
+const autosSection = document.getElementById("autosSection");
+const wapensSection = document.getElementById("wapensSection");
+const coinsSection = document.getElementById("coinsSection");
+const coinsInput = document.getElementById("coinsInput");
+const chooseCoinsBtn = document.getElementById("chooseCoinsBtn");
+
+yearEl.textContent = new Date().getFullYear();
+
+function showSection(section) {
+  homeSection.style.display = "none";
+  autosSection.style.display = "none";
+  wapensSection.style.display = "none";
+  coinsSection.style.display = "none";
+
+  section.style.display = "block";
+}
+
+homeBtn.addEventListener("click", () => {
+  showSection(homeSection);
+});
+
+autosBtn.addEventListener("click", () => {
+  showSection(autosSection);
+});
+
+wapensBtn.addEventListener("click", () => {
+  showSection(wapensSection);
+});
+
+coinsBtn.addEventListener("click", () => {
+  showSection(coinsSection);
+});
+
+document.querySelectorAll(".chooseBtn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const pack = btn.parentElement;
+    const email = emailInput.value.trim();
+    if (!email) {
+      alert("Vul eerst je email in!");
+      emailInput.focus();
+      return;
+    }
+    selectedProduct = {
+      name: pack.dataset.name,
+      price: parseFloat(pack.dataset.price),
+      type: pack.dataset.type,
+      email: email
+    };
+    render();
+  });
+});
+
+chooseCoinsBtn.addEventListener("click", () => {
+  const coinsValue = parseInt(coinsInput.value);
+  const email = emailInput.value.trim();
+  if (!email) {
+    alert("Vul eerst je email in!");
+    emailInput.focus();
+    return;
+  }
+  if (isNaN(coinsValue) || coinsValue < 1 || coinsValue > 5000) {
+    alert("Vul een geldig aantal coins in tussen 1 en 5000");
+    coinsInput.focus();
+    return;
+  }
+  selectedProduct = {
+    name: `${coinsValue} Coins`,
+    price: coinsValue / 100,
+    type: "coins",
+    email: email
+  };
+  render();
+});
+
+payBtn.addEventListener("click", () => {
+  if (!selectedProduct) return;
+  const code = generateOrderCode();
+  sendEmail(selectedProduct.email, code, selectedProduct.name, selectedProduct.price);
+  const customField = encodeURIComponent(`Email:${selectedProduct.email}|Product:${selectedProduct.name}|Code:${code}`);
+  const url = `https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=${encodeURIComponent(PAYPAL_BUSINESS)}&item_name=${encodeURIComponent(selectedProduct.name)}&amount=${selectedProduct.price.toFixed(2)}&currency_code=EUR&custom=${customField}`;
+  window.open(url, "_blank");
+});
+
+function render() {
+  if (selectedProduct) {
+    chosenProductEl.textContent = selectedProduct.name;
+    totalPriceEl.textContent = `€${selectedProduct.price.toFixed(2)}`;
+    payBtn.disabled = false;
+  } else {
+    chosenProductEl.textContent = "Geen";
+    totalPriceEl.textContent = "€0,00";
+    payBtn.disabled = true;
+  }
+}
+
+function generateOrderCode() {
+  const randomPart = Math.random().toString(36).substring(2, 8).toUpperCase();
+  return `PACERP-${randomPart}`;
+}
+
+function sendEmail(userEmail, code, productName, price) {
+  const templateParams = {
+    to_email: "wwijkwacht@gmail.com",
+    from_email: userEmail,
+    order_code: code,
+    product: productName,
+    price: `€${price.toFixed(2)}`,
+  };
+  emailjs.send("service_sxhwnqc", "template_kotdsrm", templateParams)
+  .then(() => alert(`Bestelling geplaatst! Je code: ${code}\nCheck je e-mail.`))
+  .catch((error) => alert("Fout bij het verzenden van e-mail: " + error));
+}
+
+render();
+showSection(homeSection);
+</script>
+</body>
+</html>
